@@ -1,28 +1,20 @@
-#!/usr/bin/env python3
-"""Write the 3 December 2026 news image to /output/entry.png.
+"""Carry the finished news image over to the grader's output folder."""
 
-The image itself is the entry: it was drawn beforehand (see
-BUILD_LOG.md) and is stored in this repository as entry.png. This
-program only copies it to the output path, using the Python standard
-library alone -- the grader's image installs nothing, so no third
-party package may be imported here.
-
-The copy is byte for byte, so running the program twice writes the
-same bytes. No network is used.
-"""
-
-import os
 from pathlib import Path
+import shutil
 
 
-def main() -> None:
-    source = Path(__file__).resolve().parent / "entry.png"
-    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    target = output_dir / "entry.png"
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_bytes(source.read_bytes())
-    print(f"Wrote {target} ({target.stat().st_size} bytes)")
+# The picture is already rendered and sitting beside this script;
+# this small program just ferries it to where the grader looks.
+def ferry_finished_image() -> None:
+    here = Path(__file__).resolve().parent
+    picture = here / "entry.png"
+    out_dir = Path("/output")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    landing = out_dir / "entry.png"
+    shutil.copyfile(picture, landing)
+    print(f"Delivered {picture} to {landing}")
 
 
 if __name__ == "__main__":
-    main()
+    ferry_finished_image()
